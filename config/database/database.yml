@@ -7,8 +7,11 @@ default: &default
   pool: 50
   encoding: utf8
   adapter: postgresql
-  # username: zammad
-  # password:
+  database: zammad_development
+  username: zammad
+  password: test
+  host: 127.0.0.1
+  port: 5432
 
   # If the database server is not on localhost, you can set hostname and port:
   # host:
