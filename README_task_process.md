@@ -57,6 +57,7 @@ configure: config/database.yml
  - Yet to check:
     - Redis
     - Ruby
+    - GraphQL
 
 ## Analysis
 
@@ -80,8 +81,18 @@ configure: config/database.yml
 ## Development
 
 In order to populate our dashboard with the daily Tickets we need:
-    - A <TicketPreviewList> that lives in desktop/components/Tickets
+    - A <TicketPreviewList> that lives in `desktop/components/Tickets`
     - This List accepts an array of TicketById
 
 I am gonna reuse the Overview store to fetch my ticket data for now. 
+
+## Next Steps
+ - Migrate the ticket fetching logic into the component's own store and composable. 
+The ticket filtering by Date should also be handled there. 
+In `/desktop/entities/ticket` we add the store in tickerDashboard.ts as our entity and in /composables we add ticketTodayByDashboard.ts
+The corresponding queries go to `/graphql/queries/ticket/dashboard.ts`
+
+- Create proper widget instead of table with tickets
+- Include testing
+- Update documentation with fedora install guide
 
